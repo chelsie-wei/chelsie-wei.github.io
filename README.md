@@ -1,60 +1,98 @@
-# Researcher
+# Chelsie Wei — React portfolio
 
-### [Demo Website](http://ankitsultana.com/researcher)
+A separate migration of the supplied Jekyll website to React + Vite, with React Three Fiber / Three.js viewers. This folder is a complete replacement project, not files to paste into the existing Jekyll project. Your published GitHub site has not been changed.
 
-A clean, single column, monospace resume template built for jekyll
+## Run on your Mac
 
-### Installation
+Install Node.js 22.12+ (Node 22 LTS is suitable). Extract the ZIP, then in Terminal:
 
-Simply fork the repository and edit away.
-
-#### Installation via remote themes
-
-* Just setting `remote_theme: ankitsultana/researcher@gem` in `_config.yml` should work. Although in that case, I am not sure how
-you would build your site locally for testing. If you know how, open up an issue and let me know.
-* For more info, [refer this](https://blog.github.com/2017-11-29-use-any-theme-with-github-pages/).
-
-### Customization
-
-* You can edit the `.md` (markdown) files as you see fit. You can also add some other markdown file, say `foo.md` in the root directory of the repository. It will then be accessible like so `{{ url of your website }}/foo`.
-
-* You can of course remove `contact.md` if you don't want it
-
-* To set the heading, edit the `title` variable in `_config.yml`
-
-* To edit the `links` mentioned on the navigation bar, you can edit `_config.yml`. For example:
-
-```
-nav:
- - name: "About"
-   link: "/researcher/"
- - name: "Resume"
-   link: "resume.pdf"
- - name: "Contact"
-   link: "contact"
+```bash
+cd /path/to/chelsie-react
+npm ci
+npm run dev
 ```
 
-* You can change the accent (color of hyperlinks) by editing the `accent` variable in `_sass/vars.scss`
+Open the localhost address printed by Vite, usually http://localhost:5173. Stop with Control+C. Do not double-click index.html or use `bundle exec jekyll serve`; JSX needs Vite.
 
-* You can setup google analytics, by setting `tracking_id` in `_config.yml`
+For a production preview:
 
-* To add a profile picture, make sure to give the image tag the class `profile-picture`. In other words,do it like so:
-
-```html
-<img class="profile-picture" src="sherlock.jpg">
+```bash
+npm run build
+npm run preview
 ```
 
-* You can remove/customize the footer as you like by setting the
-appropriate variables in `_config.yml`
+The install is intentionally not included; `npm ci` recreates it from package-lock.json. The ZIP also includes `dist/`, the tested production build, for hosting.
 
-* (New in v1.2.0) You can add institute logo at the top, by setting `ins_logo` in `_config.yml`. If you want
-to adjust the logo's size, try setting `max-height` in `#ins-logo` in file `./_sass/_style.scss` to the desired
-value
+## Files you will edit
 
-![Institute Logo Image Sample](https://github.com/ankitsultana/assets/raw/master/ins-logo-sample.png)
+| File | Purpose |
+| --- | --- |
+| src/App.jsx | Shared header, navigation, name tooltip, footer, route selection |
+| src/pages/HomePage.jsx | About, research introduction and all supplied news |
+| src/pages/MusicPage.jsx | Music, performances, recordings and upcoming |
+| src/pages/ProjectsPage.jsx | Project listing and detail-page presentation |
+| src/data/projects.js | Project titles, descriptions, viewer type and model paths |
+| src/components/HoverLabel.jsx | React version of following-mouse labels; touch, focus and Escape handling |
+| src/components/Portrait.jsx | Portrait, accessible hotspot names and displayed labels |
+| src/components/ModelViewer.jsx | Lazy-loaded GLB viewer, orbit and walk controls |
+| src/data/roomConfig.js | Room bounds, spawn point, walking speed, eye height, furniture collisions |
+| src/styles.css | Consolidated styling, fonts and responsive columns |
+| public/headshot.jpg | Original supplied portrait |
+| public/assets/fonts/ | Original fonts and accompanying supplied font notices |
+| public/CV_forthcoming.pdf | Original supplied CV |
+| reference/hidden-projects-and-publications.html | Archived placeholder content, not rendered |
 
-**Note:** Customizing the accent color might cause merge conflicts if you later try to merge from `bk2dcradle/researcher` to fetch updates/patches etc. (applicable only if you have forked).
+The Jekyll template, Liquid and Ruby dependencies are replaced by JSX components and Vite. No separate portrait.js script or SCSS imports are needed. Add new fonts with @font-face in src/styles.css. The visual direction, 240px portrait, Comfortaa name, Clear Sans text, lighter News paragraphs, original content and red links are retained. Malformed paragraphs and hidden closing tags were repaired. Font weights were corrected for regular italic.
 
-### License
+The supplied music image was missing; no broken image is rendered. Placeholder performances are shown as “More to come.” Hidden publication/project drafts are kept only under reference/. The new 3D entries are clearly labeled demos, not actual research projects.
 
-[GNU GPL v3](https://github.com/bk2dcradle/researcher/blob/gh-pages/LICENSE)
+## Add a Blender object
+
+1. In Blender, select the objects to include and export **glTF 2.0 → glTF Binary (.glb)**. Include materials/textures. Bake procedural materials when necessary; Blender-only shaders do not transfer directly.
+2. Place the file at `public/models/my-object.glb`.
+3. Edit an entry in src/data/projects.js:
+
+```js
+{
+  id: 'my-object',
+  title: 'My object',
+  type: 'object',
+  modelUrl: './models/my-object.glb',
+  summary: 'Describe the project.',
+  note: 'Add any relevant context.'
+}
+```
+
+4. Object models are centered and fitted automatically. They are not auto-rotated, to avoid unnecessary motion.
+
+## Add a walkable room
+
+1. Export a `.glb` from Blender. Use metres; glTF converts Blender Z-up to Y-up. Keep the scene origin intentional and apply object transforms.
+2. Add the file and a projects.js entry with `type: 'room'`.
+3. Configure `src/data/roomConfig.js` to match the scene. Unlike an object, a room is not auto-centered or scaled. The sample uses an 8 × 8 metre room, Y-up, spawn `[0, 1.65, 2.7]`.
+4. Bounds constrain X/Z movement. Add rectangular obstacles for furniture. This starter supports a flat floor and horizontal collisions; it does not infer walls from an arbitrary mesh, simulate gravity, or support stairs/uneven floors. Adapt collision configuration for each room before publishing. The config is currently shared by all room entries.
+5. Inspect mode supports orbit controls. Walk mode uses mouse-look with pointer lock, WASD/arrow keys, and Escape to release the pointer. Reset restores the camera. Preset views and on-screen movement buttons are provided. Touch visitors should use Inspect mode for look controls; full touch walking/look is not yet implemented.
+
+Both viewers have a local `.glb` picker. Files stay in memory in the browser tab, are not uploaded, and disappear on navigation/reload. To publish a model, use public/models and modelUrl instead. Plain GLBs with embedded assets are the simplest starting point. Compressed models may require additional decoder configuration and network access.
+
+## Deploy to GitHub Pages — only after reviewing locally
+
+1. Keep a backup of your existing repository. Create a separate branch for this migration.
+2. Replace the Jekyll application files with this project's files, retaining `.git/`, your domain `CNAME` if you have one, and any custom assets you need. Do not copy node_modules/ or dist/ into source control. Remove conflicting old Pages deployment workflows.
+3. Commit the React project including package-lock.json and .github/workflows/deploy.yml.
+4. In GitHub Settings → Pages, set the source to **GitHub Actions**.
+5. The provided workflow deploys pushes to `main` (and manual workflow runs). Merge/push only when you want to replace the live site. This task did not push or deploy to your GitHub repository.
+
+Navigation uses hash routes such as `/#/music` and `/#/projects/room-demo`, which work on static Pages hosting without rewrite rules. `public/other/index.html` redirects the old `/other/` music link. If you later require clean URLs and stronger per-page search indexing, consider a static prerendering step or a framework with static export. The landing HTML includes a description and font preload, but content is client-rendered.
+
+## Validation and limits
+
+- `npm ci` completed and production build succeeded.
+- Homepage, News columns, Projects navigation and Music page were checked in a browser.
+- Collision logic verified: spawn valid; four outer walls, table and plant reject movement; an open path allows movement.
+- The cloud browser reported WebGL disabled, so actual GPU rendering, GLB import, pointer-lock walking and camera interaction could not be visually verified here. Test those on your Mac before publishing.
+- Three.js is loaded on project detail pages, not with the landing page. Its separate viewer bundle is still substantial, as expected for a 3D renderer.
+
+## Credits
+
+Original page design: Ankit Sultana, https://github.com/ankitsultana/researcher. The supplied GPL-3.0 LICENSE is retained. Original site text, portrait and supplied assets are preserved. React, Vite, Three.js, React Three Fiber and Drei retain their respective upstream licenses.
