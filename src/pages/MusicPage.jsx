@@ -100,8 +100,8 @@ export default function MusicPage() {
         </p>
 
         <p>
-          The animated movie Steps (2026) was my most recent watch,
-          and I gave it 3 ½ / 5 stars.
+          The animated movie Dune: Part Three (2026) was my most recent watch,
+          and I gave it 4 stars.
         </p>
 
         <p>
