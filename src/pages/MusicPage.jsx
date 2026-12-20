@@ -100,7 +100,7 @@ export default function MusicPage() {
         </p>
 
         <p>
-          The animated movie Dune: Part Three (2026) was my most recent watch,
+          The science fiction movie Dune: Part Three (2026) was my most recent watch,
           and I gave it 4 stars.
         </p>
 
