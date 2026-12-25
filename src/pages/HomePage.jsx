@@ -7,7 +7,7 @@ function ProjectCollage() {
 
       <a
         className="home-project home-project-tall"
-        href="#/projects/spell-bot"
+        href="/projects/spell-bot"
       >
         <video
           autoPlay
@@ -30,7 +30,7 @@ function ProjectCollage() {
 
       <a
         className="home-project"
-        href="#/projects/my-room"
+        href="/projects/my-room"
       >
         <ProjectThumbnail
           modelUrl="/models/keys.glb"
@@ -43,7 +43,7 @@ function ProjectCollage() {
 
       <a
         className="home-project"
-        href="#/projects/sam-pull"
+        href="/projects/sam-pull"
       >
         <img
           src="/images/SamPull.JPG"

@@ -93,7 +93,7 @@ export default function MusicPage() {
         <h2>.movies</h2>
 
         <p>
-          I like watching movies :). So far, I've logged 763 movies on{' '}
+          I like watching movies :). So far, I've logged 765 movies on{' '}
           <a href="https://en.wikipedia.org/wiki/Letterboxd">
             Letterboxd
           </a>.

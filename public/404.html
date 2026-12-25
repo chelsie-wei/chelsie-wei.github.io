@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Opening page…</title>
+
+    <script>
+      const path =
+        window.location.pathname +
+        window.location.search +
+        window.location.hash;
+
+      window.location.replace(
+        '/?redirect=' + encodeURIComponent(path)
+      );
+    </script>
+  </head>
+
+  <body>
+    <p>
+      Opening page…
+      <a href="/">Return to homepage</a>
+    </p>
+  </body>
+</html>

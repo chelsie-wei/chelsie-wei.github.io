@@ -45,7 +45,7 @@ export default function ProjectsPage({ route }) {
   if (id === 'spell-bot') {
   return (
     <>
-      <a href="#/" className="back-link">
+      <a href="/" className="back-link">
         ← Back to home
       </a>
 
@@ -61,7 +61,7 @@ export default function ProjectsPage({ route }) {
     return (
       <section>
         <h1>Project not found</h1>
-        <a href="#/projects">All doodles</a>
+        <a href="/projects">All doodles</a>
       </section>
     );
   }
@@ -69,7 +69,7 @@ export default function ProjectsPage({ route }) {
   if (id === 'my-room') {
   return (
     <>
-      <a href="#/" className="back-link">
+      <a href="/" className="back-link">
         ← Back to home
       </a>
 
@@ -84,7 +84,7 @@ export default function ProjectsPage({ route }) {
   if (project) {
     return (
       <section className="project-detail">
-        <a href="#/" className="back-link">
+        <a href="/" className="back-link">
           ← Back to home
         </a>
 
@@ -160,7 +160,7 @@ export default function ProjectsPage({ route }) {
         {projects.map((p) => (
           <a
             key={p.id}
-            href={`#/projects/${p.id}`}
+            href={`/projects/${p.id}`}
             className="project-card"
           >
             {p.thumbnailModelUrl ? (
