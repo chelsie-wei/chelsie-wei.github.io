@@ -143,7 +143,7 @@ export default function ProjectThumbnail({
         <color attach="background" args={['#8f2455']} />
         <Suspense fallback={null}>
           <Environment
-            files="./environments/forest.exr"
+            files="/environments/forest.exr"
             background={false}
           />
 

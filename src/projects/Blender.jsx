@@ -78,7 +78,7 @@ export default function MyRoomProject() {
         <Suspense fallback={<p>Loading environment…</p>}>
           <ModelViewer
             type="room"
-            modelUrl="./models/cbs_final.glb"
+            modelUrl="/models/cbs_final.glb"
           />
         </Suspense>
 

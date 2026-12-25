@@ -60,7 +60,7 @@ export default function ModelViewer({type,modelUrl=null}){
 <color attach="background" args={['#f5f4ef']} />
 
 <Environment
-  files="./environments/forest.exr"
+  files="/environments/forest.exr"
   environmentIntensity={1}
   background={false}
 />

@@ -98,7 +98,7 @@ export default function FloatingDonut({
         <color attach="background" args={['#EC9706']} />
         <Suspense fallback={null}>
           <Environment
-            files="./environments/forest.exr"
+            files="/environments/forest.exr"
             background={false}
           />
 
