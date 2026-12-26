@@ -50,7 +50,7 @@ function ProjectCollage() {
           alt=""
         />
         <span className="home-project-title">
-          Sam-pull
+          The Sam-pull
         </span>
       </a>
     </div>
@@ -112,7 +112,7 @@ export default function HomePage() {
                 Human–computer interaction · Accessible AI ·
                 Embodied cognition · Physical AI
                 <div className="profile-links">
-                <a href="./CV_forthcoming.pdf">Currivulum Vitae</a>
+                <a href="./CV_forthcoming.pdf">Curriculum Vitae</a>
                 {' · '}
                 <a href="https://github.com/chelsie-wei">GitHub</a>
                 {' · '}

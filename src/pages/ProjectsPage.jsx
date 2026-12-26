@@ -3,6 +3,7 @@ import { projects } from '../data/projects';
 import MyRoomProject from '../projects/Blender';
 import ProjectThumbnail from '../components/ProjectThumbnail';
 import SpellBotProject from '../projects/SpellBotProject';
+import SamPull from '../projects/SamPull';
 
 const ModelViewer = lazy(() => import('../components/ModelViewer'));
 
@@ -56,15 +57,19 @@ export default function ProjectsPage({ route }) {
   );
 }
 
-  // Unknown project URL.
-  if (id && !project) {
-    return (
-      <section>
-        <h1>Project not found</h1>
-        <a href="/projects">All doodles</a>
-      </section>
-    );
-  }
+  if (id === 'sam-pull') {
+  return (
+    <>
+      <a href="/" className="back-link">
+        ← Back to home
+      </a>
+
+      <ViewerBoundary key={id}>
+        <SamPull />
+      </ViewerBoundary>
+    </>
+  );
+}
 
   if (id === 'my-room') {
   return (
@@ -78,6 +83,16 @@ export default function ProjectsPage({ route }) {
       </ViewerBoundary>
     </>
   );
+
+  // Unknown project URL.
+  if (id && !project) {
+    return (
+      <section>
+        <h1>Project not found</h1>
+        <a href="/projects">All doodles</a>
+      </section>
+    );
+  }
   
 }
   // Individual project page.

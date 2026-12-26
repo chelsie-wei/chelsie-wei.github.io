@@ -1324,3 +1324,67 @@ hr {
     display: none;
   }
 }
+
+.expandable-image {
+  margin: 2rem auto;
+}
+
+.expandable-image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.expandable-image-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: box-shadow 0.15s ease;
+}
+
+.expandable-image-button.has-hover-shadow:hover img,
+.expandable-image-button.has-hover-shadow:focus-visible img {
+  box-shadow: 0 4px 16px #0003;
+}
+
+.expanded-image-dialog {
+  width: fit-content;
+  max-width: 92vw;
+  max-height: 90vh;
+  padding: 14px;
+  border: 1px solid #aaa;
+  background: white;
+  overflow: auto;
+}
+
+.expanded-image-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.expanded-image-close {
+  display: block;
+  margin: 0 0 12px auto;
+  padding: 5px 10px;
+  border: 1px solid #aaa;
+  background: white;
+  cursor: pointer;
+}
+
+.expanded-image-dialog img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(800px, 85vw);
+  max-height: 70vh;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.expanded-image-caption {
+  margin-top: 10px;
+  color: #777;
+  font-size: 13px;
+}
