@@ -5,12 +5,12 @@ import FloatingDonut from '../components/FloatingDonut';
 
 const ModelViewer = lazy(() => import('../components/ModelViewer'));
 const galleryItems = [
-  { image: './images/donut1.JPG', caption: 'Rosetta Bakery, NYC' },
-  { image: './images/donut2.JPG', caption: 'Dunkin, Somerville, MA' },
-  { image: './images/donut3.JPG', caption: 'Borough Market, London' },
-  { image: './images/donut4.JPG', caption: 'Gong cha, Somerville, MA' },
-  { image: './images/donut5.jpg', caption: 'Donut Tree, Diamond Bar, CA' },
-  { modelUrl: './models/donut.glb', caption: 'Blender donut (2022), My Computer' },
+  { image: '/images/donut1.JPG', caption: 'Rosetta Bakery, NYC' },
+  { image: '/images/donut2.JPG', caption: 'Dunkin, Somerville, MA' },
+  { image: '/images/donut3.JPG', caption: 'Borough Market, London' },
+  { image: '/images/donut4.JPG', caption: 'Gong cha, Somerville, MA' },
+  { image: '/images/donut5.jpg', caption: 'Donut Tree, Diamond Bar, CA' },
+  { modelUrl: '/models/donut.glb', caption: 'Blender donut (2022), My Computer' },
 ];
 
 function ProjectGallery() {
@@ -106,8 +106,8 @@ export default function MyRoomProject() {
 
      <figure className="image-pair">
       <div className="image-pair-grid">
-        <img src="./images/cute_house.png" alt="3D render of a colorful, cartoon bedroom corner with pink walls, a blue bed, and a yellow shelf." />
-        <img src="./images/living_room2.0.png" alt="3D render of a blue-lit living room corner with a dark sofa facing a wall-mounted TV, in a more realistic style." />
+        <img src="/images/cute_house.png" alt="3D render of a colorful, cartoon bedroom corner with pink walls, a blue bed, and a yellow shelf." />
+        <img src="/images/living_room2.0.png" alt="3D render of a blue-lit living room corner with a dark sofa facing a wall-mounted TV, in a more realistic style." />
       </div>
       <figcaption>Isometric rooms, following tutorials of Roman (Polygon Runway) on YouTube </figcaption>
     </figure>

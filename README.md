@@ -57,7 +57,7 @@ The supplied music image was missing; no broken image is rendered. Placeholder p
   id: 'my-object',
   title: 'My object',
   type: 'object',
-  modelUrl: './models/my-object.glb',
+  modelUrl: '/models/my-object.glb',
   summary: 'Describe the project.',
   note: 'Add any relevant context.'
 }
