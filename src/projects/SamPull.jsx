@@ -10,7 +10,7 @@ export default function SamPull() {
       </p>
 
       <ExpandableImage
-        src="/images/emid_door.JPG"
+        src="/images/emid_door.JPG" 
         alt="Describe what the image shows"
         width="400px"
       />

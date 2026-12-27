@@ -24,6 +24,11 @@ export default function ExpandableImage({
         >
             <img src={src} alt={alt} />
         </button>
+        {caption && (
+          <figcaption className="expandable-image-caption">
+            {caption}
+          </figcaption>
+        )}
         </figure>
 
       <dialog

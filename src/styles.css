@@ -1388,3 +1388,11 @@ hr {
   color: #777;
   font-size: 13px;
 }
+
+.expandable-image-caption {
+  margin-top: 8px;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}

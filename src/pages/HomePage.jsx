@@ -132,6 +132,9 @@ export default function HomePage() {
             with several advisors and mentors.
           </p>
 
+          <p>I currently use this website to document technical projects that are not directly affiliated with my main research work. 
+            For a complete list of my ongoing and past projects, please feel free to email me for my most updated CV. </p>
+
         </section>}
       </main>
 
