@@ -33,6 +33,7 @@ export default function App() {
   const [route, setRoute] = useState(getRoute);
   const main = useRef(null);
   const first = useRef(true);
+  const [noticeVisible, setNoticeVisible] = useState(true);
 
   useEffect(() => {
     const update = () => setRoute(getRoute());
@@ -181,7 +182,10 @@ export default function App() {
         tabIndex="-1"
       >
         {!route ? (
-          <HomePage />
+          <HomePage
+            noticeVisible={noticeVisible}
+            onDismissNotice={() => setNoticeVisible(false)}
+          />
         ) : route === 'other' ? (
           <MusicPage />
         ) : project ? (

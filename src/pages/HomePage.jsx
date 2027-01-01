@@ -1,5 +1,6 @@
 import Portrait from '../components/Portrait';
 import ProjectThumbnail from '../components/ProjectThumbnail';
+import SiteNotice from '../components/SiteNotice';
 
 function ProjectCollage() {
   return (
@@ -57,7 +58,10 @@ function ProjectCollage() {
   );
 }
 
-export default function HomePage() {
+export default function HomePage({
+  noticeVisible,
+  onDismissNotice,
+}) {
   return (
     <div className="research-layout">
       <main className="main-column">
@@ -65,8 +69,11 @@ export default function HomePage() {
           <Portrait />
           <ProjectCollage />
         </div>
+        <p></p>
         
-
+        {noticeVisible && (
+          <SiteNotice onDismiss={onDismissNotice} />
+        )}
         <section
           className="section"
           aria-labelledby="about-heading"
@@ -112,7 +119,7 @@ export default function HomePage() {
                 Human–computer interaction · Accessible AI ·
                 Embodied cognition · Physical AI
                 <div className="profile-links">
-                <a href="./CV_forthcoming.pdf">Curriculum Vitae</a>
+                <a href="./YY_Chelsie_Wei_CV_Dec26.pdf">Curriculum Vitae</a>
                 {' · '}
                 <a href="https://github.com/chelsie-wei">GitHub</a>
                 {' · '}
@@ -131,9 +138,6 @@ export default function HomePage() {
             and non-humans — experience the world. I am fortunate to be working directly
             with several advisors and mentors.
           </p>
-
-          <p>I currently use this website to document technical projects that are not directly affiliated with my main research work. 
-            For a complete list of my ongoing and past projects, please feel free to email me for my most updated CV. </p>
 
         </section>}
       </main>
