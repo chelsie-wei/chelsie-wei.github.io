@@ -1,6 +1,7 @@
 import Portrait from '../components/Portrait';
 import ProjectThumbnail from '../components/ProjectThumbnail';
 import SiteNotice from '../components/SiteNotice';
+import NewsPhoto from '../components/NewsPhoto';
 
 function ProjectCollage() {
   return (
@@ -144,9 +145,16 @@ export default function HomePage({
 
       {<aside className="news-column" aria-labelledby="news-heading">
          <h2 id="news-heading">.news</h2>
-
          <div className="news-item">
+          <div className="news-date-row">
            <span className="news-date">Nov 2026</span>
+
+           <NewsPhoto
+            src="/images/codesigners.JPG"
+            alt="The photo shows a selfie of five people who are part of team 7 at the Harvard Learning Differences Hackathon. Two are wearing a hat that says AI + Learning Differences Initative, and four are holding certificates of participation. These people are standing before a backdrop that says Harvard Graduate School of Education."
+            caption="We had a blast at the hackathon (Missing: Chai), November 2026."
+          />
+           </div>
            <p>
              Participated in the "AI + Learning Differences" hackathon and met wonderful
              co-designers from <a href="https://www.perkins.org/">Perkins</a> and <a href="https://www.gse.harvard.edu/">HGSE</a>. :)
@@ -177,7 +185,14 @@ export default function HomePage({
            <p>I started my master's at Tufts in Computer Science 🐘</p>
          </div>
          <div className="news-item">
+          <div className="news-date-row">
            <span className="news-date">March 2024</span>
+           <NewsPhoto
+            src="/images/nemla_photo.JPG"
+            alt="The photo shows a person standing next to an academic research poster."
+            caption="At NeMLA, March 2024."
+          />
+           </div>
            <p>
              I presented my undergraduate thesis at the{' '}
              <a href="https://www.nemla.org/index.html">Northeast MLA conference</a>

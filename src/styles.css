@@ -1458,3 +1458,37 @@ hr {
   font-size: 14px;
   line-height: 1.5;
 }
+
+/* NEWS PHOTO  */
+
+.news-date-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.news-date-row .news-date {
+  margin-bottom: 0;
+}
+
+.news-photo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.news-photo-button img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.news-photo-button:hover {
+  opacity: 0.7;
+}
